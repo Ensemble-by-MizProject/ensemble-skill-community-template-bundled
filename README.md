@@ -2,7 +2,7 @@
 
 Starter repository template for publishing a multi-skill pack of community `SKILL.md` files for Ensemble, verified and sealed with `Ensemble-by-MizProject/ensemble-skillchecks-ci`.
 
-Only publishing one skill? Use `Ensemble-by-MizProject/ensemble-skill-community-template` instead.
+Only publishing one skill? Use `Ensemble-by-MizProject/ensemble-skill-community-template` instead. Publishing a deep fandom mechanics or worldbuilding reference? Use `Ensemble-by-MizProject/ensemble-skill-community-descriptive-template`.
 
 ## Single-Skill vs. Bundled Pack
 
@@ -41,6 +41,7 @@ Each skill in the pack sits in its own top-level folder containing a single `SKI
    - `name`: lowercase slug matching the folder name.
    - `author`: your GitHub handle (remote GitHub installs always normalize `<author>` to your lowercased repository owner).
    - `version`: strict SemVer (`MAJOR.MINOR.PATCH`, starting at `1.0.0`).
+   - `category` and `subcategory`: canonical taxonomy tags (for example, `craft` / `pacing-and-structure`, `publishing` / `html-and-accessibility`, `canon` / `fandom-mechanics`, or `lore` / `descriptive-world`).
    - `description`, `tags`, and `fandom`: clear discovery metadata for the review modal and marketplace.
 4. Update the copyright holder in `LICENSE` if keeping the MIT license.
 5. Push to `main`. GitHub Actions runs `Ensemble-by-MizProject/ensemble-skillchecks-ci@v1`, indexes every skill, seals an immutable release tag, and publishes a GitHub Release with `bundle-manifest.json`.
@@ -51,6 +52,7 @@ Users never have to install an entire pack to use one skill:
 
 - **Pack review modal:** Pasting `https://github.com/<owner>/<repo>` into Ensemble downloads the sealed archive in memory, audits each `<slug>/SKILL.md` independently, and lets the user check only the skills they want to install. Any blocked skill stays visible with its finding codes and cannot be installed.
 - **Single-skill fast path:** Users and marketplace links can target one skill directly via `<owner>/<repo>#<skill-slug>` (or `<owner>/<repo>@<commitSha>#<skill-slug>`). Ensemble fetches only that single `SKILL.md` and verifies its SHA-256 digest against the sealed `bundle-manifest.json`.
+- **Offline archive import:** Users can download `ensemble-skills-<version-id>.tar.gz` or `.zip` from the GitHub Release (or a standalone `.md` with required `name`, `author`, `version`, and `description` frontmatter) and import/cherry-pick directly inside Ensemble Desktop.
 - **Per-skill updates:** Updating checks only the skills a user actually installed from your pack.
 
 ## Slug, Namespace & SemVer Rules
@@ -66,7 +68,7 @@ Every skill folder in the pack must pass `Ensemble-by-MizProject/ensemble-skillc
 
 - Strictly `.md`, valid UTF-8, non-empty, `<= 256 KB`, zero embedded NUL bytes, no symlinks, and no `..` traversal paths.
 - Zero Unicode tag chars, variation selector smuggling, bidi Trojan Source controls, invisible zero-width chars, or raw emojis.
-- Zero external URLs (`http://`, `https://`, `www.`, `ftp://`, `file://`, `javascript:`, `data:`, HTML links/images, or external Markdown links). Only internal `ensemble://project/*`, `ensemble://guide/*`, and `ensemble://skills/community/<author>/<slug>` URIs are permitted.
+- Only internal `ensemble://project/*`, `ensemble://guide/*`, and `ensemble://skills/community/<author>/<slug>` URIs plus curated HTTPS canon/fandom reference domains (`*.fandom.com`, `*.wiki.gg`, `*.miraheze.org`, `en.wikipedia.org`, `wiki.hoyolab.com`, `www.sekaipedia.org`, `www.reddit.com`, `forums.spacebattles.com`, `www.youtube.com`, `youtu.be`) are permitted. Non-allowlisted URLs, `http://`, `www.`, `ftp://`, `file://`, `javascript:`, `data:`, and HTML links/images are blocked.
 - Zero fenced executable or shell code blocks, shebangs, shell prompts, CLI commands, or tool flags.
 - Zero prompt-override or approval-bypass directives.
 

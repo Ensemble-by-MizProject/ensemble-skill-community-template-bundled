@@ -2,6 +2,8 @@
 name: slow-burn-pacing
 version: 1.0.0
 author: your-github-handle
+category: craft
+subcategory: pacing-and-structure
 description: Track emotional beats, shifting trust, and earned turning points across multi-chapter slow-burn drafts in Ensemble.
 tags: [romance, slow-burn, pacing]
 fandom: Original Fiction

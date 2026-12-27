@@ -2,6 +2,8 @@
 name: chapter-cliffhanger-audit
 version: 1.0.0
 author: your-github-handle
+category: craft
+subcategory: pacing-and-structure
 description: Evaluate chapter endings for momentum, emotional resonance, and earned hooks without relying on artificial fake-outs.
 tags: [pacing, endings, revision]
 fandom: Original Fiction

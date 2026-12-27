@@ -2,6 +2,8 @@
 name: workskin-accessibility-check
 version: 1.0.0
 author: your-github-handle
+category: publishing
+subcategory: html-and-accessibility
 description: Review Archive of Our Own chapter HTML and Work Skin CSS for readable contrast, semantic structure, and mobile usability in Ensemble.
 tags: [workskin, accessibility, ao3-html]
 fandom: Original Fiction
